@@ -3,7 +3,7 @@
 #
 #   emu.sh up                 build if needed, start the TV, wait until it takes commands
 #   emu.sh install <wgt>      install a package signed for the emulator (see `cert`)
-#   emu.sh debug              start the app with the web inspector on http://127.0.0.1:9229
+#   emu.sh debug              start the app, playing video in software, with the web inspector
 #   emu.sh run | stop         start or stop the app without it
 #   emu.sh view               open the TV's screen and remote (VNC on 127.0.0.1:5905)
 #   emu.sh key left ok ...    press remote keys: up down left right ok back home play
@@ -50,16 +50,18 @@ case $cmd in
     exit ;;
 esac
 
+software() { node "$here/software.mjs" || echo "video will not play: software decoding is off (needs Node 22 or newer)"; }
+
 if [ -n "${EMU_HOST:-}" ]; then
   dir=.cache/pf-tizen-emulator
-  far() { ssh -o BatchMode=yes "$EMU_HOST" "cd $dir && $(printf '%q ' env TV="$TV" APP_ID="$APP_ID" RAM="$RAM" CPUS="$CPUS" bash emu.sh "$@")"; }
+  far() { ssh -o BatchMode=yes "$EMU_HOST" "cd $dir && $(printf '%q ' env TV="$TV" APP_ID="$APP_ID" RAM="$RAM" CPUS="$CPUS" FAR=1 bash emu.sh "$@")"; }
   tunnel() { nc -z 127.0.0.1 "$1" 2>/dev/null || ssh -o BatchMode=yes -o ExitOnForwardFailure=yes -fNL "127.0.0.1:$1:127.0.0.1:$1" "$EMU_HOST"; }
   ssh -o BatchMode=yes "$EMU_HOST" "mkdir -p $dir"
   scp -q "$here"/{Dockerfile,tv.sh,emu.sh} "$here"/packages-*.txt "$EMU_HOST:$dir/"
   case $cmd in
     install) scp -q "$1" "$EMU_HOST:$dir/app.wgt"; far install app.wgt ;;
     shot) far shot - > "$1" ;;
-    debug) far debug; tunnel 9229; echo "inspector: http://127.0.0.1:9229 (chrome://inspect)" ;;
+    debug) far debug; tunnel 9229; software; echo "inspector: http://127.0.0.1:9229 (chrome://inspect)" ;;
     view) tunnel 5905; if [ "$(uname)" = Darwin ]; then open vnc://127.0.0.1:5905; else echo vnc://127.0.0.1:5905; fi ;;
     *) far "$cmd" "$@" ;;
   esac
@@ -103,7 +105,9 @@ case $cmd in
   debug)
     out=$(x sdb shell 0 debug "$APP_ID"); echo "$out"
     port=$(echo "$out" | sed -n 's/.*port: *\([0-9]*\).*/\1/p')
-    [ -n "$port" ] && x sdb forward tcp:9229 "tcp:$port" ;;
+    [ -n "$port" ] || exit 1
+    x sdb forward tcp:9229 "tcp:$port"
+    [ -n "${FAR:-}" ] || software ;;
   key)
     for k in "$@"; do
       case $k in # Back, Home and Play exist only on the drawn remote, right of the picture.
