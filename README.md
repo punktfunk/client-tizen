@@ -81,7 +81,10 @@ certificate serves all of them, 9.0 and 10.0. `TV=10.0` picks the newer one.
 A Punktfunk host on the same box answers at `169.254.1.2` (podman), not at its LAN address.
 
 It shows whether the client installs, starts, navigates and calls Samsung's APIs. Judge these on a
-set: speed, latency, 4K, HDR, DRM and the hardware decoder. Video is decoded in software here.
+set: speed, latency, 4K, HDR, DRM and the hardware decoder.
+
+Samsung's player works here with `decodingMode: "software"`: H.264 and HEVC, 8 and 10 bit, 1080p.
+With `"hardware"` the track opens, then the first frames end in `decoding error: 103`.
 
 Samsung's SDK terms do not allow passing the emulator on. Each build downloads it from Samsung;
 never push the image to a registry.
