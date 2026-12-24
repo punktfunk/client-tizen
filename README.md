@@ -83,8 +83,12 @@ A Punktfunk host on the same box answers at `169.254.1.2` (podman), not at its L
 It shows whether the client installs, starts, navigates and calls Samsung's APIs. Judge these on a
 set: speed, latency, 4K, HDR, DRM and the hardware decoder.
 
-Samsung's player works here with `decodingMode: "software"`: H.264 and HEVC, 8 and 10 bit, 1080p.
-With `"hardware"` the track opens, then the first frames end in `decoding error: 103`.
+The emulator has no TV decoder: with `decodingMode: "hardware"`, which the client asks for, the first
+frames end in `decoding error: 103`. `emu.sh debug` therefore switches the page to software decoding.
+Reloading the page undoes that; run `debug` again.
+
+Set Resolution to 1920×1080 in the app before streaming. The emulator reports a 4K panel, and its
+software decoder stops with `decoding error: 1` after a few seconds of 4K HEVC.
 
 Samsung's SDK terms do not allow passing the emulator on. Each build downloads it from Samsung;
 never push the image to a registry.
