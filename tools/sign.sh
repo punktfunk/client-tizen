@@ -45,17 +45,19 @@ pwfile=$certs/jdk-password
 [ -f "$certs/distributor-jdk.p12" ] && [ -f "$pwfile" ] || {
   echo "no Samsung certificate at $certs — run samsung-tv-cert --duid <DUID> --profile $PROFILE first"; exit 1; }
 
-if ! docker ps --format '{{.Names}}' | grep -qx pf-tizen; then
-  docker rm -f pf-tizen >/dev/null 2>&1 || true
-  docker run -d --name pf-tizen --platform linux/amd64 \
-    -v "$here/build:/build" -v "$HOME/tizen-studio-data:/host-data:ro" -v "$pwfile:/host-pw:ro" \
+# One container per checkout: it mounts this checkout's build/.
+box=pf-tizen-$(basename "$here")
+if ! docker ps --format '{{.Names}}' | grep -qx "$box"; then
+  docker rm -f "$box" >/dev/null 2>&1 || true
+  docker run -d --name "$box" --platform linux/amd64 \
+    -v "$here/build:/build" -v "$HOME/tizen-studio-data:/host-data:ro" \
     "$IMAGE" sleep infinity >/dev/null
 fi
-x() { docker exec -e PROFILE="$PROFILE" -e TV="${TV:-}" -e APP_ID="$APP_ID" -e VERSION="$version" pf-tizen bash -lc "$1"; }
+x() { docker exec -e PROFILE="$PROFILE" -e TV="${TV:-}" -e APP_ID="$APP_ID" -e VERSION="$version" "$box" bash -lc "$1"; }
 
 x '
 set -e
-pw=$(cat /host-pw) c=/host-data/SamsungCertificate/$PROFILE ca=/host-data/samsung-ca
+c=/host-data/SamsungCertificate/$PROFILE ca=/host-data/samsung-ca pw=$(cat "$c/jdk-password")
 mkdir -p ~/tizen-studio-data/profile
 cat > ~/tizen-studio-data/profile/profiles.xml <<X
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
