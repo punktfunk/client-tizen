@@ -29,7 +29,14 @@ case $cmd in
     mkdir -p "$out"
     # The CLI takes a password of base64 characters for an encrypted one, hence the "!".
     [ -f "$out/jdk-password" ] || (umask 077; printf 'emu!%s' "$(openssl rand -hex 12)" > "$out/jdk-password")
-    npx --yes samsung-tv-cert@1.0.0 --duid "$DUID" --profile emulator --password-file "$out/jdk-password"
+    # The tool stays for its 15-minute login timeout after it has written the files: do not wait for it.
+    rm -f "$out/distributor.p12"
+    npx --yes samsung-tv-cert@1.0.0 --duid "$DUID" --profile emulator --password-file "$out/jdk-password" & tool=$!
+    until [ -s "$out/distributor.p12" ]; do
+      kill -0 $tool 2>/dev/null || { echo "no certificate was issued"; exit 1; }
+      sleep 1
+    done
+    kill $tool
     # Its .p12 files hide the key from the CLI's Java: export them again with openssl.
     openssl x509 -in "$ca/vd_tizen_dev_author_ca.cer" -out "$out/author-ca.pem"
     openssl x509 -in "$ca/vd_tizen_dev_public2.crt" -out "$out/distributor-ca.pem"
