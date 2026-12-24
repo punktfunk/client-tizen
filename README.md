@@ -88,7 +88,8 @@ frames end in `decoding error: 103`. `emu.sh debug` therefore switches the page 
 Reloading the page undoes that; run `debug` again.
 
 Set Resolution to 1920×1080 in the app before streaming. The emulator reports a 4K panel, and its
-software decoder stops with `decoding error: 1` after a few seconds of 4K HEVC.
+software decoder stops with `decoding error: 1` after a few seconds of 4K HEVC. When it keeps
+stopping at 1080p too, start the app again: `emu.sh stop`, then `emu.sh debug`.
 
 Samsung's SDK terms do not allow passing the emulator on. Each build downloads it from Samsung;
 never push the image to a registry.
