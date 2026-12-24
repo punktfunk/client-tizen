@@ -79,9 +79,11 @@ case $cmd in
     [ -w /dev/kvm ] || { echo "/dev/kvm is missing or not writable for $USER"; exit 1; }
     nice "$e" build -q -t "$image" --build-arg TV="$TV" "$here"
     "$e" rm -f pf-tv >/dev/null 2>&1 || true
-    groups=(); case $e in *podman) groups=(--group-add keep-groups) ;; esac
+    # The TV runs as uid 1000, and /dev/kvm often belongs to a group.
+    group=$(stat -c %g /dev/kvm)
+    case $e in *podman) [ "$(id -u)" = 0 ] || group=keep-groups ;; esac
     # Loopback only: the debug bridge and the viewer have no password.
-    "$e" run -d --name pf-tv --device /dev/kvm "${groups[@]}" --security-opt label=disable --shm-size 1g --stop-timeout 2 \
+    "$e" run -d --name pf-tv --device /dev/kvm --group-add "$group" --security-opt label=disable --shm-size 1g --stop-timeout 2 \
       -e RAM -e CPUS -v "$volume:/home/tizen/tizen-studio-data" \
       -p 127.0.0.1:26101:26101 -p 127.0.0.1:5905:5900 -p 127.0.0.1:9229:9230 "$image" >/dev/null
     for _ in $(seq 90); do
