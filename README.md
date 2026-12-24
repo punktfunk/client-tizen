@@ -24,6 +24,7 @@ through the host, the set's Developer Mode, Apps2Samsung or the command line, an
 | `tools/build.mjs` | Checks out client-web at the ref, builds it, adds Samsung's `webapis.js` to the page, drops the source maps, adds the manifest and icon, zips `build/punktfunk-tizen-<version>.wgt`. |
 | `tools/sign.sh` | Signs the staged package for one set in the Tizen CLI container, and with `install` pushes and launches it there. |
 | `tools/toolchain/Dockerfile` | Tizen SDK 10.0 `web-cli` (`tizen`, `sdb`) plus the Samsung certificate extension, as an amd64 image: Samsung ships `sdb` for Intel only. |
+| `tools/emulator/` | Samsung's TV emulator in a container, for developing without a set. |
 | `catalog/punktfunk__client-tizen.json` | The Apps2Samsung catalog entry, which reads this repository's releases. |
 | `.github/workflows/ci.yml` | Builds the package on every push and pull request; a `v*` tag attaches it to the release. |
 
@@ -55,6 +56,35 @@ tools/sign.sh punktfunk-tizen-0.1.0.wgt         # sign a downloaded release asse
 
 The script's header lists the three signing traps it handles. The DUID is the one `sdb shell 0
 getduid` prints, not what `webapis.productinfo.getDuid()` returns.
+
+## Develop without a set
+
+`tools/emulator/emu.sh` runs Samsung's own TV system for x86, Tizen 9.0 (Chromium 120, the 2025
+sets such as the S95F) or 10.0 (Chromium 130, 2026), in a container. It needs a Linux box with
+`/dev/kvm` and podman or docker, about 4 GB of disk per version and 2 GB of memory. From a Mac, name that box
+in `EMU_HOST`; the script copies itself there and opens the ssh tunnels.
+
+```sh
+export EMU_HOST=user@linux-box
+tools/emulator/emu.sh up                                  # first time: downloads and builds
+tools/emulator/emu.sh cert                                # once: Samsung sign-in in the browser
+PROFILE=emulator tools/sign.sh                            # sign build/app for the emulator
+tools/emulator/emu.sh install build/punktfunk-tizen-<v>-signed.wgt
+tools/emulator/emu.sh debug                               # start it, inspector on 127.0.0.1:9229
+tools/emulator/emu.sh key down ok                         # `view` opens the screen and remote
+tools/emulator/emu.sh log punktfunk                       # the TV's system log, which a set hides
+```
+
+The emulator checks certificates as a set does. Every emulator reports the same DUID, so one
+certificate serves all of them, 9.0 and 10.0. `TV=10.0` picks the newer one.
+
+A Punktfunk host on the same box answers at `169.254.1.2` (podman), not at its LAN address.
+
+It shows whether the client installs, starts, navigates and calls Samsung's APIs. Judge these on a
+set: speed, latency, 4K, HDR, DRM and the hardware decoder. Video is decoded in software here.
+
+Samsung's SDK terms do not allow passing the emulator on. Each build downloads it from Samsung;
+never push the image to a registry.
 
 ## Release
 

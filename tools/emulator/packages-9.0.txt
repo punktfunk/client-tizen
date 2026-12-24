@@ -1,0 +1,17 @@
+1b8cf055423d06a805e2c8f8d3cc858579590b9d766f99b1f8e461c87adc0eb1 https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-public-emulator-image-x86_9.0.7_ubuntu-64.zip
+b42638fc11390d59097a37d4025f629a77c2c52042afeaf10610ad6495b5c84e https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-emulator-qemu-x86_2.8.0.36_ubuntu-64.zip
+2376dd69e73ef966b6b5900a02144d6d3e20b5b12101ca0ed5c32f5e45c9aba0 https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-emulator-qemu-common_2.8.0.36_ubuntu-64.zip
+b55824b82f816b90319a21979754aae9b9cbc44dddd234e5e8d85e1e9c5db34a https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-emulator-kernel-x86_4.4.35.22_ubuntu-64.zip
+3df1efd0b1f44ae416dc63d421b493f4553e988028497b7cdfac1eee6a3f5691 https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-emulator-lib_1.11.0_ubuntu-64.zip
+98709265caec3ab1a9f806303cb7448722d1615a27d8a64ab1d168e33c57a018 https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-libav_10.7.0_ubuntu-64.zip
+b17c15dd18248b06412adfd012f1068493c05081a43bf4df61328f5766356e2f https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-emulator-resources_9.0.0_ubuntu-64.zip
+094c9f21cade50946fb08698af503f9f5d3120e594d6ac41a116596a35adb4fc https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-emulator-manager-resources_9.0.0_ubuntu-64.zip
+f637161c6c7b5158e4f0cef1eae0d7ed92198d5204b5dcef45220ae7acd47779 https://download.tizen.org/sdk/extensions/tv_extensions/binary/TV-SAMSUNG-Emulator-Utils_9.0.0_ubuntu-64.zip
+01bc4df265057036c5ea9c7c3bdef66b299e3189d01c58d0d2f67e760aa13774 https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-emulator-still-image_9.0.0_ubuntu-64.zip
+d205e60303ce4ea9e1e42fae59a3476e434ec8b5e717f8708d8617234c680611 https://download.tizen.org/sdk/extensions/tv_extensions/binary/tv-samsung-emulator-control-panel-devices_9.0.0_ubuntu-64.zip
+3c01952b8594561c85db35ea27cf779181753d27d26eb065f521640057248ad7 https://download.tizen.org/sdk/tizenstudio/official/binary/emulator-manager_2.6.76_ubuntu-64.zip
+370bd67ced40af290d917e29f6487cf858e668c12acdf4c119826434ba887da9 https://download.tizen.org/sdk/tizenstudio/official/binary/emulator-common-lib_1.3.1_ubuntu-64.zip
+c08220316393eac16316a374e6c59f88e56d3e4c711d343aa9455fc4ae7efd5a https://download.tizen.org/sdk/tizenstudio/official/binary/emulator-supplements_1.2.4_ubuntu-64.zip
+dc6b0560977944650dc0b7eaeb9a1e0baa59ebb60a777f981fe06d4edc18e347 https://download.tizen.org/sdk/tizenstudio/official/binary/emulator-control-panel-common_2.3.0_ubuntu-64.zip
+21742b1bc4cb2d50a464114e6157e54a000560c1e2bcfafe9f05798661fdc35b https://download.tizen.org/sdk/tizenstudio/official/binary/emulator-storages_1.5.0_ubuntu-64.zip
+addf825e1a886a9f220cb3d287e74438cae0ffafe5821b9baca9d4f6c7de5124 https://download.tizen.org/sdk/tizenstudio/official/binary/sdb_4.2.36_ubuntu-64.zip
